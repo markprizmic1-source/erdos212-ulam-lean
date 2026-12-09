@@ -44,6 +44,13 @@ sources:
     location: "https://www.erdosproblems.com/212"
     relationship: "background"
     note: "Problem statement and literature."
+  - title: "The zero set of a nonzero real polynomial in two variables has empty interior"
+    type: "folklore"
+    relationship: "formalizes"
+    note: >-
+      The last step of the arguments of Tao and Shaffaf: a rational-distance set that lies in such a
+      zero set is not dense in the plane. Their derivation of this non-Zariski-density from the
+      Bombieri–Lang conjecture is not formalized; it is the hypothesis.
   - title: "formal-conjectures: Erdos212.erdos_212"
     authors:
       - "The Formal Conjectures Authors"
