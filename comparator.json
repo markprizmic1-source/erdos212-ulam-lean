@@ -1,0 +1,8 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": ["Erdos212.erdos_212.variants.not_of_notZariskiDense", "Erdos212.erdos_212.variants.not_of_notZariskiDenseWeak"],
+  "definition_names": ["Erdos212.IsRationalDistanceSet", "Erdos212.coords", "Erdos212.NotZariskiDense", "Erdos212.NotZariskiDenseWeak"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

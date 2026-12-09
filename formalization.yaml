@@ -1,0 +1,120 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Erdős Problem 212 (Erdős–Ulam): no dense rational-distance set, from the non-Zariski-density of rational-distance sets"
+  description: >-
+    A Lean 4 proof that if every rational-distance set in the plane lies in the zero set of a nonzero
+    real polynomial in two variables (which T. Tao and J. Shaffaf showed follows from the
+    Bombieri–Lang conjecture), then no dense subset of the plane has all pairwise distances rational,
+    the negative answer to Erdős Problem 212 as stated in formal-conjectures (Erdos212.erdos_212).
+    The unconditional core is that the zero set of a nonzero real polynomial in two variables has
+    empty interior, so every rational-distance set is nowhere dense. A weaker hypothesis, only for
+    countable rational-distance sets whose closure has nonempty interior, also suffices, because
+    every subset of the plane has a countable dense subset.
+  authors:
+    - "Mark Vladimir Prizmic"
+  license: "MIT"
+  responsible_maintainers:
+    - "Mark Vladimir Prizmic"
+
+classification:
+  arxiv: ["math.MG", "math.NT"]
+  msc2020: ["52C10", "11D72", "14G05", "03B35"]
+
+sources:
+  - title: "The Erdos-Ulam problem, varieties of general type, and the Bombieri-Lang conjecture"
+    authors:
+      - "Terence Tao"
+    type: "website"
+    location: "https://terrytao.wordpress.com/2014/12/20/the-erdos-ulam-problem-varieties-of-general-type-and-the-bombieri-lang-conjecture/"
+    relationship: "background"
+    note: "Shows that the Bombieri–Lang conjecture implies that rational-distance sets are not Zariski dense."
+  - title: "A solution of the Erdős–Ulam problem on rational distance sets assuming the Bombieri–Lang conjecture"
+    authors:
+      - "Jafar Shaffaf"
+    type: "article"
+    location: "Discrete & Computational Geometry 60 (2018), pp. 283-293"
+    relationship: "background"
+    note: "Independently derives the negative answer to the Erdős–Ulam problem from the Bombieri–Lang conjecture."
+  - title: "Erdős Problem 212"
+    authors:
+      - "Thomas Bloom"
+    type: "website"
+    location: "https://www.erdosproblems.com/212"
+    relationship: "background"
+    note: "Problem statement and literature."
+  - title: "formal-conjectures: Erdos212.erdos_212"
+    authors:
+      - "The Formal Conjectures Authors"
+    type: "formalization"
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/bac2f2e7484f4ad64ce293add671dfa4774ba5ac/FormalConjectures/ErdosProblems/212.lean"
+    relationship: "other"
+    note: "The conclusion of both theorems is the negation of this statement, word for word."
+    license: "Apache-2.0"
+
+related_formalizations:
+  - id: "https://github.com/markprizmic1-source/oeis-conjecture-proofs/tree/main/lean/erdos212"
+    relationship: "other"
+    note: "An earlier Lean v4.33.1 version by the same author with the same hypotheses."
+
+status:
+  scope: >-
+    Formalized: the hypothesis NotZariskiDense (or the weaker NotZariskiDenseWeak) implies that no
+    dense subset of the plane has all pairwise distances rational. Not formalized: the Bombieri–Lang
+    conjecture, and the theorem of Tao and Shaffaf that it implies NotZariskiDense; Mathlib cannot
+    yet state "surface of general type". The hypotheses carry all of the depth.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5"]
+      framework: "Claude (claude.ai) with a Lean 4 toolchain in a cloud workspace"
+      tool_setup: >-
+        An AI agent wrote the Lean code, compiled it with lake, and fixed errors.
+      cost:
+        wall_time: "about 1 hour in total"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace"
+      prompting_notes: >-
+        The maintainer asked for Erdős Problem 212 to be formalized from the Bombieri–Lang reduction
+        and approved publication.
+  spend_usd: "subscription-based"
+  notes: >-
+    The maintainer chose the problem and approved publication. The AI agent wrote and checked all
+    Lean code. There was no line-by-line human review of the proof; correctness rests on the Lean
+    kernel.
+
+fidelity:
+  divergences: >-
+    The conclusion is the negation of formal-conjectures' Erdos212.erdos_212, word for word. The
+    hypotheses are stated with real polynomials in the coordinates (Re z, Im z) of z in ℂ.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "none"
+  notes: >-
+    Machine-checked: lake build with Lean v4.36.0 and Mathlib v4.36.0 succeeds with no sorry outside
+    Challenge.lean, and #print axioms gives only propext, Classical.choice and Quot.sound for both
+    Solution theorems. No independent human mathematical review.
+
+alignment:
+  namespace: "Erdos212"
+  statements:
+    - source: "NotZariskiDense implies the negation of formal-conjectures Erdos212.erdos_212"
+      lean: "Erdos212.erdos_212.variants.not_of_notZariskiDense"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional on NotZariskiDense, which Tao and Shaffaf derive from Bombieri–Lang."
+    - source: "NotZariskiDenseWeak implies the negation of formal-conjectures Erdos212.erdos_212"
+      lean: "Erdos212.erdos_212.variants.not_of_notZariskiDenseWeak"
+      module: "Solution"
+      status: "proved"
+      note: "Conditional on NotZariskiDenseWeak, which follows from NotZariskiDense."
+
+acknowledgements: >-
+  Mathlib (MvPolynomial, topology of ℂ); the formal-conjectures project for the statement.
